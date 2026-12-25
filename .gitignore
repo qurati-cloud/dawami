@@ -1,0 +1,5 @@
+test/*.png
+test/*.log
+__pycache__
+dawami-preview.png
+test/*.xlsx
