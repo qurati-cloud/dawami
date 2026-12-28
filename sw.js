@@ -1,5 +1,5 @@
 // opens without internet: the app's own files are kept on the phone, and refreshed when there is a connection
-const C='dawami-v2',F=['./','index.html','team.html','admin.html','style.css?v=2','base.js?v=2','app.js?v=2','team.js?v=2','texts.js?v=2','manifest-team.webmanifest','icon-team-192.png','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='dawami-v3',F=['./','index.html','team.html','admin.html','style.css?v=3','base.js?v=3','app.js?v=3','team.js?v=3','texts.js?v=3','manifest-team.webmanifest','icon-team-192.png','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('dawami-')).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;const own=u.origin===location.origin,font=/^https:\/\/fonts\.(googleapis|gstatic)\.com$/.test(u.origin);if(!own&&!font)return;
