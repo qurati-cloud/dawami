@@ -16,7 +16,7 @@ with sync_playwright() as p:
         g=c.new_page();g.set_default_timeout(8000);g.on('pageerror',lambda e:errs.append(str(e)));return c,g
     bc,B=ctx(33.89,35.50,tz='America/Toronto')   # the manager looks from Canada
     tc,TM=ctx(33.89,35.5,tz='America/Toronto')
-    TM.goto(U+'admin.html');TM.fill('#a','boss@example.com');TM.fill('#b','wrong-pass');TM.click('#lf .btn');TM.wait_for_function("document.querySelector('.err').textContent.length>3");ok('admin wrong password refused',sql('select count(*) from dw_tsess')=='0')
+    TM.goto(U+'admin');TM.fill('#a','boss@example.com');TM.fill('#b','wrong-pass');TM.click('#lf .btn');TM.wait_for_function("document.querySelector('.err').textContent.length>3");ok('admin wrong password refused',sql('select count(*) from dw_tsess')=='0')
     TM.fill('#b','admin-test-pass');TM.click('#lf .btn');TM.wait_for_selector('.stats')
     TM.click('nav [data-t=team]');TM.click('#add');TM.fill('#gf2 #n','هادي منصور');TM.fill('#p','71222333');TM.fill('#w','agent-pass');TM.click('#gf2>.btn');TM.wait_for_selector('#cp');TM.click('[data-x]')
     gc,G=ctx(33.89,35.5);G.goto(U+'team.html');G.fill('#a','71 222 333');G.fill('#b','agent-pass');G.click('#lf .btn');G.wait_for_selector('.clock');ok('agent sees only two tabs',G.locator('nav button').count()==2)
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     TM.click('[data-x]') if TM.locator('dialog[open]').count() else None
     # texts and settings
     TM.click('nav [data-t=text]');TM.screenshot(path='test/t11.png');TM.fill('#q','أنا موظف');TM.fill('#tl input','دخول الموظفين');TM.click('#sv');TM.wait_for_function("document.querySelector('#toast').textContent.includes('النصوص')")
-    xc,X=ctx(33.8,35.5);X.goto(U);X.wait_for_selector('text=دخول الموظفين');X.locator('.hero img').click(click_count=5,delay=20);X.wait_for_url('**/team.html');ok('text changed for everyone; 5 taps open the team page',True)
+    xc,X=ctx(33.8,35.5);X.goto(U);X.wait_for_selector('text=دخول الموظفين');X.locator('.hero img').click(click_count=5,delay=20);X.wait_for_url('**/team');ok('text changed for everyone; 5 taps open the team page',True)
     TM.click('nav [data-t=set]');TM.fill('#a1','7');TM.screenshot(path='test/t12.png',full_page=True);TM.click('#sf>.btn');TM.wait_for_function("document.querySelector('#toast').textContent.includes('الإعدادات')");ok('price saved',sql('select price from dw_cfg')=='7')
     TM.click('nav [data-t=orgs]');TM.fill('#q','ثانية');TM.locator('#v [data-o]').first.click();TM.click('#sp');TM.click('#sp');TM.wait_for_selector('#dl');TM.click('#dl');TM.click('#dl');TM.wait_for_function("D0.orgs.length===1");ok('stop then delete',True)
     TM.click('nav [data-t=team]');TM.locator('#v [data-a]').first.click();TM.click('#tg');TM.click('#tg');TM.wait_for_timeout(700);G.reload();G.wait_for_selector('#lf');ok('stopped agent is out',G.evaluate("rpc('dw_team_login',{p_id:'71222333',p_pass:'agent-pass'}).then(r=>r.err)")=='denied')

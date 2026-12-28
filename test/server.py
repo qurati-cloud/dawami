@@ -8,6 +8,9 @@ def lit(v):
     return "'"+v.replace("'","''")+"'"
 class H(SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
+    def do_GET(s):
+        if s.path in('/team','/admin'):s.path+='.html'
+        super().do_GET()
     def do_POST(s):
         f=s.path.split('/')[-1];a=json.loads(s.rfile.read(int(s.headers['Content-Length'])));assert f.replace('_','').isalnum()
         q='set role anon; select %s(%s)'%(f,','.join('%s=>%s'%(x,lit(v)) for x,v in a.items()))

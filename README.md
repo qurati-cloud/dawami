@@ -6,9 +6,9 @@
 
 قاعدة البيانات: schema.sql ثم admin.sql (Supabase). النشر: bash publish.sh
 
-الأدمن: https://dawami.wamdah.ca/admin.html
+الأدمن: https://dawami.wamdah.ca/admin
 
-الفريق: https://dawami.wamdah.ca/team.html
+الفريق: https://dawami.wamdah.ca/team
  التجربة: test/
 
 Developed by [wamdah.ca](https://wamdah.ca)
