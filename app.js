@@ -221,5 +221,5 @@ function hash(){const mc=(location.hash.match(/^#m=([A-Za-z0-9]{8})$/)||[])[1];i
 addEventListener('hashchange',hash);if(!hash())load();
 pub().then(ch=>{if(ch&&!dlg.open&&!$('#lf'))S?draw():ME||start()});
 // five quick taps on the logo open the team page
-let TAPS=[];document.addEventListener('click',e=>{if(!e.target.closest('.hero img,.top img'))return;TAPS=[...TAPS.filter(t=>Date.now()-t<2500),Date.now()];if(TAPS.length>=5)location.href='team.html'});
+let TAPS=[];document.addEventListener('click',e=>{if(!e.target.closest('.hero img,.top img'))return;TAPS=[...TAPS.filter(t=>Date.now()-t<2500),Date.now()];if(TAPS.length>=5)location.href='team'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
